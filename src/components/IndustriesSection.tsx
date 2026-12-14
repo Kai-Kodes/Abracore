@@ -1,32 +1,10 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  Building2,
-  Cpu,
-  Factory,
-  Flame,
-  FlaskConical,
-  HardHat,
-  Landmark,
-  ShieldAlert,
-  Zap,
-} from 'lucide-react';
 import { INDUSTRIES, INDUSTRIES_INTRO } from '../data/abracoreContent';
+import { IndustrySectorIcon } from './IndustryIcons';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const SECTOR_ICONS = [
-  Flame,
-  Factory,
-  FlaskConical,
-  ShieldAlert,
-  Zap,
-  HardHat,
-  Cpu,
-  Building2,
-  Landmark,
-];
 
 export function IndustriesSection() {
   const gridRef = useRef<HTMLDivElement>(null);
@@ -64,7 +42,7 @@ export function IndustriesSection() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <div className="mb-2 text-sm font-medium text-[#3A3F4B]">Industries We Serve</div>
-            <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#181A1F] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#181A1F] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
               Engineered for Core Heavy Industry &amp; National Infrastructure
             </h2>
             <div className="mt-4 h-[2px] w-14 bg-[#C89D3C]" />
@@ -74,29 +52,26 @@ export function IndustriesSection() {
           </div>
         </div>
 
-        {/* Clean Structural Grid */}
+        {/* Clean 1px Hairline Structural Grid with Bespoke Architectural SVG Icons */}
         <div
           ref={gridRef}
           className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-[#E5E2DC] bg-[#E5E2DC] sm:grid-cols-2 lg:grid-cols-3"
         >
-          {INDUSTRIES.map((sector, index) => {
-            const Icon = SECTOR_ICONS[index] ?? Factory;
-            return (
-              <div
-                key={sector.id}
-                className="sector-cell group bg-white p-7 transition-colors duration-200 hover:bg-[#FAF8F5]"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-[#E5E2DC] bg-[#FAF8F5] text-[#0F233C] transition-colors group-hover:border-[#C89D3C] group-hover:bg-[#0F233C] group-hover:text-[#FAF8F5]">
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </div>
-
-                <h3 className="mt-6 font-display text-lg font-semibold text-[#181A1F]">
-                  {sector.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#3A3F4B]">{sector.context}</p>
+          {INDUSTRIES.map((sector) => (
+            <div
+              key={sector.id}
+              className="sector-cell group bg-white p-7 transition-colors duration-200 hover:bg-[#FAF8F5]"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-sm border border-[#E5E2DC] bg-[#FAF8F5] text-[#0F233C] transition-colors group-hover:border-[#C89D3C] group-hover:bg-[#0F233C] group-hover:text-[#C89D3C]">
+                <IndustrySectorIcon sectorId={sector.id} />
               </div>
-            );
-          })}
+
+              <h3 className="mt-6 font-display text-lg font-semibold text-[#181A1F]">
+                {sector.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#3A3F4B]">{sector.context}</p>
+            </div>
+          ))}
         </div>
 
         <p className="mt-10 border-l-2 border-[#C89D3C] pl-4 text-sm leading-relaxed text-[#181A1F] sm:text-base">

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Building,
   CheckCircle2,
@@ -9,10 +9,16 @@ import {
   Send,
   X,
 } from 'lucide-react';
-import { COMPANY, INQUIRY_TYPES, QUICK_LINKS } from '../data/abracoreContent';
+import {
+  COMPANY,
+  INQUIRY_TYPES,
+  QUICK_LINKS,
+  type InquiryPrefill,
+} from '../data/abracoreContent';
 
 interface ContactAndFooterProps {
   onNavigate: (href: string) => void;
+  prefill?: InquiryPrefill | null;
 }
 
 interface FormState {
@@ -26,7 +32,7 @@ interface FormState {
 
 type LegalDoc = 'privacy' | 'terms' | null;
 
-export function ContactAndFooter({ onNavigate }: ContactAndFooterProps) {
+export function ContactAndFooter({ onNavigate, prefill }: ContactAndFooterProps) {
   const [form, setForm] = useState<FormState>({
     name: '',
     organisation: '',
@@ -38,6 +44,17 @@ export function ContactAndFooter({ onNavigate }: ContactAndFooterProps) {
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [legalModal, setLegalModal] = useState<LegalDoc>(null);
+
+  useEffect(() => {
+    if (!prefill) return;
+    setSubmitted(false);
+    setErrors({});
+    setForm((prev) => ({
+      ...prev,
+      inquiryType: prefill.inquiryType,
+      message: prefill.message,
+    }));
+  }, [prefill?.nonce]);
 
   const validate = () => {
     const nextErrors: Partial<Record<keyof FormState, string>> = {};
