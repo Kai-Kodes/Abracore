@@ -11,7 +11,8 @@ Designed for procurement leaders, plant engineers, EPC contractors, and PSU stak
 
 ## Key Architectural Modules
 
-- **`src/components/VerticalsSection.tsx`**: Asymmetric desktop sticky split-screen showcase for the four business verticals (HSE & Safety Consulting, Engineering & EPC Solutions, Safety Technology & Digitalisation, and Industrial Products & Technology Representation). Features tabular numeric indexing (`01` through `04`), a ScrollTrigger-driven brushed gold vertical progress rail, `clip-path: inset(...)` visual wipes, and stacked responsive cards on mobile via `src/hooks/useMediaQuery.ts`.
+- **`src/components/PerimeterFillButton.tsx`**: Responsive `ResizeObserver`-backed button/anchor wrapper rendering a bottom-left origin `1.5px` Navy (`#0F233C`) SVG perimeter trace (`0.38s`, `ease-in-out`) followed simultaneously by an interior `#0F233C` fill and `#FAF8F5` text/icon inversion (`0.25s`, `ease-in-out`). Applied consistently across the standardized-width desktop `Navbar`, `VerticalsSection` directory pills, `FacilityBlueprint` zone selector tabs, and `IndustriesSection` 9-sector cards.
+- **`src/components/VerticalsSection.tsx`**: Asymmetric desktop sticky split-screen showcase for the four business verticals (HSE & Safety Consulting, Engineering & EPC Solutions, Safety Technology & Digitalisation, and Industrial Products & Technology Representation). Features tabular numeric indexing (`01` through `04`), selector pills stacked cleanly below the heading, a ScrollTrigger-scrubbed brushed gold vertical progress rail (`scaleY`), continuous vertical `yPercent` parallax image stack (`scrub: 0.3`), and stacked responsive cards on mobile via `src/hooks/useMediaQuery.ts`.
 - **`src/components/FacilityBlueprint.tsx`**: Custom orthographic SVG industrial process plant schematic rendered in `1.5px` Navy (`#0F233C`) and Gold (`#C89D3C`) vector lines with animated circuit signal pulses and four interactive zones (Process & Containment Perimeter, Structural & Piping Infrastructure, Aerial & Control Telemetry Network, and Gas & Fire Detection Manifold) that update an adjacent specification panel and pre-fill the inquiry form.
 - **`src/components/SolutionConfigurator.tsx`**: Three-step interactive engagement configurator (Sector selection across 9 industrial domains, Operational Priority multi-select, and Facility Scale) that synthesizes a Recommended Engagement Blueprint with matched Abracore verticals and applicable standards (OISD, DGFASLI, PESO, ISO 45001, Process Safety Management), wiring directly into `#contact`.
 - **`src/components/GlobalCorridorMap.tsx` & `src/components/PartnershipsSection.tsx`**: Lightweight SVG dot-matrix world map layered over a dark `#0F233C` maritime logistics backdrop (`partnerships-logistics.webp`), with interactive technology corridor hubs (Europe / DACH, North America, East Asia, Middle East), quadratic Bezier flow arcs terminating in India, and synced transfer-focus cards.
@@ -52,7 +53,14 @@ GITHUB_ACTIONS=true npm run build
 npm run preview
 ```
 
-## Curated Visual Assets (`public/images/curated/`)
+## Curated Visual & Motion Assets (`public/images/curated/` & `public/videos/`)
+
+Ambient motion video loops are compressed with `ffmpeg` (`-crf 26 -an -movflags +faststart`) for rapid first-frame playback with `hero-refinery.webp` fallback on reduced-motion preferences or failed media load:
+
+- `public/videos/hero-refinery-loop.mp4` (`1920x1080`, `5.0 MB`, `17.3s`): Viewport-stationary seamless forward-reverse boomerang night industrial complex loop clipped to `#home` (Mixkit Stock Video Free License)
+- `public/videos/about-engineering-loop.mp4` (`1920x1080`, `6.6 MB`, `15.2s`): Seamless forward-reverse boomerang industrial plant engineering loop for About Us (Mixkit Stock Video Free License)
+- `public/videos/plant-infrastructure-loop.mp4` (`1920x1080`, `4.4 MB`): Heavy refinery and power tower atmospheric loop (Mixkit Stock Video Free License)
+- `public/videos/logistics-night-loop.mp4` (`1280x720`, `3.0 MB`): Night maritime container terminal operations loop (Mixkit Stock Video Free License)
 
 All raster imagery is optimized to progressive `.webp` (`<= 1920px` wide, `82` quality) and resolved via `import.meta.env.BASE_URL` for GitHub Pages compatibility (`public/images/curated/MANIFEST.md`):
 

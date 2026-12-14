@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { INDUSTRIES, type InquiryType } from '../data/abracoreContent';
+import { useSectionReveal } from '../hooks/useSectionReveal';
 
 interface PriorityOption {
   id: string;
@@ -66,9 +67,12 @@ interface SolutionConfiguratorProps {
 }
 
 export function SolutionConfigurator({ onApplyBlueprint }: SolutionConfiguratorProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [selectedSectorId, setSelectedSectorId] = useState<string>(INDUSTRIES[1].id);
   const [selectedPriorities, setSelectedPriorities] = useState<string[]>(['compliance']);
   const [facilityScale, setFacilityScale] = useState<FacilityScale>('Multi-Site Industrial Complex');
+
+  useSectionReveal(sectionRef);
 
   const togglePriority = (id: string) => {
     setSelectedPriorities((prev) => {
@@ -120,19 +124,17 @@ export function SolutionConfigurator({ onApplyBlueprint }: SolutionConfiguratorP
 
   return (
     <section
+      ref={sectionRef}
       id="configurator"
       className="border-b border-[#E5E2DC] bg-[#FAF8F5] py-20 text-[#181A1F] sm:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl">
-          <div className="mb-2 text-sm font-medium text-[#3A3F4B]">
-            Industrial Deployment &amp; Solution Configurator
-          </div>
-          <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#181A1F] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+          <h2 className="reveal-heading font-display text-3xl font-semibold tracking-[-0.025em] text-[#181A1F] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
             Configure Your Operational Requirement
           </h2>
-          <div className="mt-4 h-[2px] w-14 bg-[#C89D3C]" />
-          <p className="mt-4 text-base leading-relaxed text-[#3A3F4B]">
+          <div className="reveal-rule mt-4 h-[2px] w-14 bg-[#C89D3C]" />
+          <p className="reveal-heading mt-4 text-base leading-relaxed text-[#3A3F4B]">
             Select your industry sector, operational priorities, and facility scale to generate a
             tailored Abracore engagement blueprint ready for procurement or engineering review.
           </p>
@@ -140,7 +142,7 @@ export function SolutionConfigurator({ onApplyBlueprint }: SolutionConfiguratorP
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left 7 Cols: 3-Step Interactive Diagnostic Controls */}
-          <div className="space-y-8 rounded-sm border border-[#E5E2DC] bg-white p-6 sm:p-8 lg:col-span-7">
+          <div className="reveal-item space-y-8 rounded-sm border border-[#E5E2DC] bg-white p-6 sm:p-8 lg:col-span-7">
             {/* Step 1: Sector */}
             <div>
               <div className="flex items-center justify-between">

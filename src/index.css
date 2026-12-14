@@ -62,7 +62,7 @@
     transparent
   );
   transform: skewX(-25deg);
-  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: left 1.15s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .btn-gold-sheen:hover {
@@ -71,6 +71,107 @@
 
 .btn-gold-sheen:hover::after {
   left: 220%;
+}
+
+/* Clean Navy Blue architectural nav underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: #0F233C;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Two-phase Active Perimeter Trace (0->0.38s) -> Simultaneous Fill & Inversion (0.38->0.63s) */
+@keyframes perimeter-stroke-draw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes perimeter-bg-fill {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes perimeter-text-invert {
+  0% {
+    color: #181A1F;
+  }
+  100% {
+    color: #FAF8F5;
+  }
+}
+
+@keyframes perimeter-subtext-invert {
+  0% {
+    color: #3A3F4B;
+  }
+  100% {
+    color: #D1D9E6;
+  }
+}
+
+@keyframes perimeter-accent-invert {
+  0% {
+    color: #0F233C;
+    border-color: #E5E2DC;
+    background-color: #FAF8F5;
+  }
+  100% {
+    color: #C89D3C;
+    border-color: #C89D3C;
+    background-color: #173152;
+  }
+}
+
+.perimeter-trace-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: perimeter-stroke-draw 0.38s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+.perimeter-fill-bg {
+  opacity: 0;
+  animation: perimeter-bg-fill 0.25s cubic-bezier(0.45, 0, 0.55, 1) 0.38s forwards;
+}
+
+.perimeter-content-active {
+  color: #181A1F;
+  animation: perimeter-text-invert 0.25s cubic-bezier(0.45, 0, 0.55, 1) 0.38s forwards;
+}
+
+.perimeter-content-active .perimeter-subtext {
+  color: #3A3F4B;
+  animation: perimeter-subtext-invert 0.25s cubic-bezier(0.45, 0, 0.55, 1) 0.38s forwards;
+}
+
+.perimeter-content-active .perimeter-icon-box {
+  color: #0F233C;
+  border-color: #E5E2DC;
+  background-color: #FAF8F5;
+  animation: perimeter-accent-invert 0.25s cubic-bezier(0.45, 0, 0.55, 1) 0.38s forwards;
 }
 
 /* Architectural SVG circuit pulse & stroke-draw transitions */

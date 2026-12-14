@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Building,
   CheckCircle2,
@@ -15,6 +15,7 @@ import {
   QUICK_LINKS,
   type InquiryPrefill,
 } from '../data/abracoreContent';
+import { useSectionReveal } from '../hooks/useSectionReveal';
 
 interface ContactAndFooterProps {
   onNavigate: (href: string) => void;
@@ -33,6 +34,7 @@ interface FormState {
 type LegalDoc = 'privacy' | 'terms' | null;
 
 export function ContactAndFooter({ onNavigate, prefill }: ContactAndFooterProps) {
+  const contactSectionRef = useRef<HTMLElement>(null);
   const [form, setForm] = useState<FormState>({
     name: '',
     organisation: '',
@@ -44,6 +46,8 @@ export function ContactAndFooter({ onNavigate, prefill }: ContactAndFooterProps)
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [legalModal, setLegalModal] = useState<LegalDoc>(null);
+
+  useSectionReveal(contactSectionRef);
 
   useEffect(() => {
     if (!prefill) return;
@@ -80,16 +84,19 @@ export function ContactAndFooter({ onNavigate, prefill }: ContactAndFooterProps)
   return (
     <>
       {/* Contact Section on Warm Architectural Off-White (#FAF8F5) */}
-      <section id="contact" className="bg-[#FAF8F5] py-20 text-[#3A3F4B] sm:py-28">
+      <section
+        ref={contactSectionRef}
+        id="contact"
+        className="bg-[#FAF8F5] py-20 text-[#3A3F4B] sm:py-28"
+      >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left Column: Corporate Contact Directory */}
             <div className="lg:col-span-5">
-              <div className="mb-2 text-sm font-medium text-[#3A3F4B]">Contact Us</div>
-              <h2 className="font-display text-3xl font-semibold text-[#181A1F] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+              <h2 className="reveal-heading font-display text-3xl font-semibold text-[#181A1F] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
                 Let&apos;s Build Safer and Smarter Industries Together
               </h2>
-              <div className="mt-4 h-[2px] w-14 bg-[#C89D3C]" />
+              <div className="reveal-rule mt-4 h-[2px] w-14 bg-[#C89D3C]" />
 
               <p className="mt-5 text-base leading-relaxed text-[#3A3F4B]">
                 Whether you are looking for industrial safety solutions, engineering support,
@@ -144,7 +151,7 @@ export function ContactAndFooter({ onNavigate, prefill }: ContactAndFooterProps)
             </div>
 
             {/* Right Column: Enterprise Inquiry Form Card */}
-            <div className="lg:col-span-7">
+            <div className="reveal-item lg:col-span-7">
               <div className="rounded-sm border border-[#E5E2DC] bg-white p-6 sm:p-8">
                 {submitted ? (
                   <div className="py-8" role="status" aria-live="polite">
@@ -335,95 +342,80 @@ export function ContactAndFooter({ onNavigate, prefill }: ContactAndFooterProps)
         </div>
       </section>
 
-      {/* Signature Executive Footer (1:1 on.energy footer geometry in Navy & Gold) */}
-      <footer className="bg-[#0F233C] px-4 py-12 text-[#FAF8F5] sm:px-6 lg:px-10 lg:py-16">
-        <div className="mx-auto max-w-[1440px] rounded-md border border-white/15 bg-[#173152] p-6 sm:p-10 lg:p-14">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            {/* Left Column: Closing Statement, CTA & Monumental Wordmark */}
-            <div className="flex flex-col justify-between gap-10 lg:col-span-6">
-              <div>
-                <p className="max-w-md font-display text-2xl font-medium leading-snug text-[#FAF8F5]">
-                  {COMPANY.tagline}
-                </p>
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('#contact');
-                  }}
-                  className="btn-gold-sheen mt-6 inline-flex min-h-[42px] items-center rounded-sm px-5 py-2.5 text-sm font-semibold text-[#0F233C]"
+      {/* Compact Executive Footer */}
+      <footer className="bg-[#0F233C] px-4 py-8 text-[#FAF8F5] sm:px-6 lg:px-10 lg:py-10">
+        <div className="mx-auto max-w-[1440px] rounded-sm border border-white/15 bg-[#173152] px-6 py-6 sm:px-8 sm:py-7 lg:px-10">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-6 lg:flex-row lg:items-center">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+              <div className="flex shrink-0 items-center gap-3">
+                <svg
+                  width="36"
+                  height="36"
+                  viewBox="0 0 36 36"
+                  fill="none"
+                  aria-hidden="true"
+                  className="shrink-0"
                 >
-                  Contact Us
-                </a>
-              </div>
-
-              <div className="pt-4">
-                <div className="flex items-center gap-4">
-                  <svg
-                    width="52"
-                    height="52"
-                    viewBox="0 0 36 36"
-                    fill="none"
-                    aria-hidden="true"
-                    className="shrink-0"
-                  >
-                    <polygon
-                      points="18,2 32,10 32,26 18,34 4,26 4,10"
-                      stroke="#C89D3C"
-                      strokeWidth="1.8"
-                      fill="#0F233C"
-                    />
-                    <polygon points="18,9 26,24 10,24" stroke="#FAF8F5" strokeWidth="1.6" fill="none" />
-                    <circle cx="18" cy="19" r="2.2" fill="#C89D3C" />
-                  </svg>
-                  <div>
-                    <div className="font-display text-2xl font-bold tracking-tight text-[#FAF8F5] sm:text-3xl">
-                      Abracore Global
-                    </div>
-                    <div className="text-sm text-[#D1D9E6]">Private Limited</div>
+                  <polygon
+                    points="18,2 32,10 32,26 18,34 4,26 4,10"
+                    stroke="#C89D3C"
+                    strokeWidth="2"
+                    fill="#0F233C"
+                  />
+                  <polygon points="18,9 26,24 10,24" stroke="#FAF8F5" strokeWidth="1.6" fill="none" />
+                  <circle cx="18" cy="19" r="2" fill="#C89D3C" />
+                </svg>
+                <div className="whitespace-nowrap">
+                  <div className="font-display text-lg font-bold tracking-tight text-[#FAF8F5]">
+                    Abracore Global
                   </div>
+                  <div className="text-xs text-[#D1D9E6]">Private Limited</div>
                 </div>
               </div>
+              <span className="hidden h-7 w-px shrink-0 bg-white/15 sm:block" aria-hidden="true" />
+              <p className="max-w-sm text-xs leading-relaxed text-[#D1D9E6] sm:text-sm">
+                {COMPANY.tagline}
+              </p>
             </div>
 
-            {/* Right Column: Hairline-Divided Vertical Navigation Stack (1:1 on.energy footer list) */}
-            <div className="flex flex-col justify-between lg:col-span-6">
-              <nav aria-label="Footer navigation" className="divide-y divide-white/15 border-b border-white/15">
-                {QUICK_LINKS.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(link.href);
-                    }}
-                    className="flex items-center justify-between py-3.5 font-display text-xl font-medium text-[#FAF8F5] transition-colors hover:text-[#C89D3C] sm:text-2xl"
-                  >
-                    <span>{link.label}</span>
-                  </a>
-                ))}
-              </nav>
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-[#FAF8F5]"
+            >
+              {QUICK_LINKS.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(link.href);
+                  }}
+                  className="whitespace-nowrap transition-colors hover:text-[#C89D3C]"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
 
-              <div className="mt-10 flex flex-col items-start justify-between gap-4 text-xs text-[#D1D9E6] sm:flex-row sm:items-center">
-                <p>{COMPANY.copyright}</p>
-                <div className="flex shrink-0 items-center gap-4 whitespace-nowrap">
-                  <button
-                    type="button"
-                    onClick={() => setLegalModal('privacy')}
-                    className="whitespace-nowrap text-[#D1D9E6] transition-colors hover:text-white"
-                  >
-                    Privacy Policy
-                  </button>
-                  <span className="text-white/25">|</span>
-                  <button
-                    type="button"
-                    onClick={() => setLegalModal('terms')}
-                    className="whitespace-nowrap text-[#D1D9E6] transition-colors hover:text-white"
-                  >
-                    Terms &amp; Conditions
-                  </button>
-                </div>
-              </div>
+          <div className="mt-4 flex flex-col items-start justify-between gap-3 text-xs text-[#D1D9E6] sm:flex-row sm:items-center">
+            <p>{COMPANY.copyright}</p>
+            <div className="flex shrink-0 items-center gap-4 whitespace-nowrap">
+              <button
+                type="button"
+                onClick={() => setLegalModal('privacy')}
+                className="whitespace-nowrap text-[#D1D9E6] transition-colors hover:text-white"
+              >
+                Privacy Policy
+              </button>
+              <span className="text-white/25">|</span>
+              <button
+                type="button"
+                onClick={() => setLegalModal('terms')}
+                className="whitespace-nowrap text-[#D1D9E6] transition-colors hover:text-white"
+              >
+                Terms &amp; Conditions
+              </button>
             </div>
           </div>
         </div>

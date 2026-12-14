@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { type InquiryType } from '../data/abracoreContent';
+import { useSectionReveal } from '../hooks/useSectionReveal';
+import { PerimeterFillButton } from './PerimeterFillButton';
 
 interface FacilityZone {
   id: 'hse' | 'epc' | 'digital' | 'products';
@@ -85,14 +87,18 @@ interface FacilityBlueprintProps {
 }
 
 export function FacilityBlueprint({ onSelectZoneForInquiry }: FacilityBlueprintProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeZoneId, setActiveZoneId] = useState<FacilityZone['id']>('hse');
   const activeZone = FACILITY_ZONES.find((z) => z.id === activeZoneId) ?? FACILITY_ZONES[0];
+
+  useSectionReveal(sectionRef);
 
   const strokeFor = (id: FacilityZone['id']) => (activeZoneId === id ? '#C89D3C' : '#0F233C');
   const fillOpacityFor = (id: FacilityZone['id']) => (activeZoneId === id ? 0.12 : 0.03);
 
   return (
     <section
+      ref={sectionRef}
       id="facility-blueprint"
       className="border-t border-[#E5E2DC] bg-[#FAF8F5] py-20 text-[#181A1F] sm:py-28"
     >
@@ -100,16 +106,13 @@ export function FacilityBlueprint({ onSelectZoneForInquiry }: FacilityBlueprintP
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-[#E5E2DC] pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <div className="mb-2 text-sm font-medium text-[#3A3F4B]">
-              Interactive Facility Architecture
-            </div>
-            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#181A1F] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+            <h2 className="reveal-heading font-display text-3xl font-semibold tracking-[-0.025em] text-[#181A1F] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
               Zone-by-Zone Plant Safety &amp; Engineering Blueprint
             </h2>
-            <div className="mt-4 h-[2px] w-14 bg-[#C89D3C]" />
+            <div className="reveal-rule mt-4 h-[2px] w-14 bg-[#C89D3C]" />
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-[#3A3F4B] sm:text-base">
+          <p className="reveal-heading max-w-md text-sm leading-relaxed text-[#3A3F4B] sm:text-base">
             Select any operational zone on the schematic to inspect how Abracore integrates safety
             consulting, EPC execution, digital monitoring, and OEM hardware across an industrial
             plant.
@@ -121,34 +124,31 @@ export function FacilityBlueprint({ onSelectZoneForInquiry }: FacilityBlueprintP
           {FACILITY_ZONES.map((zone) => {
             const isSelected = zone.id === activeZoneId;
             return (
-              <button
+              <PerimeterFillButton
                 key={zone.id}
-                type="button"
+                active={isSelected}
                 onClick={() => setActiveZoneId(zone.id)}
-                className={`flex items-center justify-between rounded-sm border px-4 py-3 text-left transition-colors ${
-                  isSelected
-                    ? 'border-[#C89D3C] bg-[#0F233C] text-[#FAF8F5]'
-                    : 'border-[#E5E2DC] bg-white text-[#181A1F] hover:border-[#0F233C]/40'
-                }`}
+                ariaPressed={isSelected}
+                radius={4}
+                className="reveal-item w-full px-4 py-3 text-left"
+                inactiveClassName="border border-[#E5E2DC] bg-white hover:border-[#0F233C]/40"
               >
-                <div>
+                <span className="flex w-full items-center justify-between gap-3">
+                  <span>
+                    <span className="perimeter-subtext block text-xs font-semibold tabular-nums">
+                      Zone {zone.number}
+                    </span>
+                    <span className="mt-0.5 block font-display text-sm font-semibold">
+                      {zone.name}
+                    </span>
+                  </span>
                   <span
-                    className={`block text-xs font-semibold tabular-nums ${
-                      isSelected ? 'text-[#D1D9E6]' : 'text-[#3A3F4B]'
+                    className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
+                      isSelected ? 'bg-[#C89D3C]' : 'bg-[#E5E2DC]'
                     }`}
-                  >
-                    Zone {zone.number}
-                  </span>
-                  <span className="mt-0.5 block font-display text-sm font-semibold">
-                    {zone.name}
-                  </span>
-                </div>
-                <span
-                  className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                    isSelected ? 'bg-[#C89D3C]' : 'bg-[#E5E2DC]'
-                  }`}
-                />
-              </button>
+                  />
+                </span>
+              </PerimeterFillButton>
             );
           })}
         </div>

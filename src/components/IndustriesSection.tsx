@@ -1,15 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useMemo, useRef, useState } from 'react';
 import { INDUSTRIES, INDUSTRIES_INTRO } from '../data/abracoreContent';
+import { useSectionReveal } from '../hooks/useSectionReveal';
 import { IndustrySectorIcon } from './IndustryIcons';
-import { prefersReducedMotion } from '../utils/motion';
-
-gsap.registerPlugin(ScrollTrigger);
+import { PerimeterFillButton } from './PerimeterFillButton';
 
 export function IndustriesSection() {
-  const gridRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeSectorId, setActiveSectorId] = useState<string>(INDUSTRIES[0].id);
+
+  useSectionReveal(sectionRef);
 
   const activeSector = useMemo(
     () => INDUSTRIES.find((s) => s.id === activeSectorId) ?? INDUSTRIES[0],
@@ -29,105 +28,64 @@ export function IndustriesSection() {
     return list;
   }, []);
 
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      if (!gridRef.current) return;
-      const cards = gridRef.current.querySelectorAll('.sector-cell');
-      gsap.fromTo(
-        cards,
-        { y: 20, opacity: 0.2 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.55,
-          stagger: 0.05,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 80%',
-            once: true,
-          },
-        }
-      );
-    }, gridRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
+      ref={sectionRef}
       id="industries"
       className="border-t border-[#E5E2DC] bg-[#FAF8F5] py-20 text-[#3A3F4B] sm:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <div className="mb-2 text-sm font-medium text-[#3A3F4B]">Industries We Serve</div>
-            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#181A1F] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+            <h2 className="reveal-heading font-display text-3xl font-semibold tracking-[-0.025em] text-[#181A1F] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
               Engineered for Core Heavy Industry &amp; National Infrastructure
             </h2>
-            <div className="mt-4 h-[2px] w-14 bg-[#C89D3C]" />
+            <div className="reveal-rule mt-4 h-[2px] w-14 bg-[#C89D3C]" />
           </div>
-          <div className="lg:col-span-5">
+          <div className="reveal-heading lg:col-span-5">
             <p className="text-base leading-relaxed text-[#3A3F4B]">{INDUSTRIES_INTRO}</p>
           </div>
         </div>
 
         {/* Interactive 9-Sector Grid Paired with Cross-Fading Visual Preview Panel */}
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-          <div
-            ref={gridRef}
-            className="grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-[#E5E2DC] bg-[#E5E2DC] sm:grid-cols-2 lg:col-span-7 lg:grid-cols-3"
-          >
+          <div className="reveal-item grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-[#E5E2DC] bg-[#E5E2DC] sm:grid-cols-2 lg:col-span-7 lg:grid-cols-3">
             {INDUSTRIES.map((sector) => {
               const isSelected = sector.id === activeSectorId;
               return (
-                <button
+                <PerimeterFillButton
                   key={sector.id}
-                  type="button"
+                  active={isSelected}
                   onClick={() => setActiveSectorId(sector.id)}
                   onMouseEnter={() => setActiveSectorId(sector.id)}
-                  aria-pressed={isSelected}
-                  className={`sector-cell group flex flex-col justify-between p-5 text-left transition-colors duration-200 ${
-                    isSelected
-                      ? 'bg-[#0F233C] text-[#FAF8F5]'
-                      : 'bg-white text-[#181A1F] hover:bg-[#FAF8F5]'
-                  }`}
+                  ariaPressed={isSelected}
+                  radius={0}
+                  roundedClass="rounded-none"
+                  className="group p-5 text-left"
+                  inactiveClassName="border border-transparent bg-white hover:bg-[#FAF8F5]"
                 >
-                  <div>
-                    <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-sm border transition-colors ${
-                        isSelected
-                          ? 'border-[#C89D3C] bg-[#173152] text-[#C89D3C]'
-                          : 'border-[#E5E2DC] bg-[#FAF8F5] text-[#0F233C] group-hover:border-[#C89D3C] group-hover:bg-[#0F233C] group-hover:text-[#C89D3C]'
-                      }`}
-                    >
-                      <IndustrySectorIcon sectorId={sector.id} />
+                  <div className="flex h-full w-full flex-col justify-between">
+                    <div>
+                      <div className="perimeter-icon-box flex h-10 w-10 items-center justify-center rounded-sm border border-[#E5E2DC] bg-[#FAF8F5] text-[#0F233C]">
+                        <IndustrySectorIcon sectorId={sector.id} />
+                      </div>
+
+                      <h3 className="mt-4 font-display text-base font-semibold leading-snug">
+                        {sector.name}
+                      </h3>
                     </div>
 
-                    <h3
-                      className={`mt-4 font-display text-base font-semibold leading-snug ${
-                        isSelected ? 'text-[#FAF8F5]' : 'text-[#181A1F]'
-                      }`}
-                    >
-                      {sector.name}
-                    </h3>
+                    <p className="perimeter-subtext mt-2 text-xs leading-relaxed">
+                      {sector.context}
+                    </p>
                   </div>
-
-                  <p
-                    className={`mt-2 text-xs leading-relaxed ${
-                      isSelected ? 'text-[#D1D9E6]' : 'text-[#3A3F4B]'
-                    }`}
-                  >
-                    {sector.context}
-                  </p>
-                </button>
+                </PerimeterFillButton>
               );
             })}
           </div>
 
           {/* Sticky / Aligned Sector Visual Preview Panel */}
-          <div className="lg:col-span-5">
+          <div className="reveal-media lg:col-span-5">
             <div className="flex h-full flex-col justify-between overflow-hidden rounded-sm border border-[#0F233C]/15 bg-[#0F233C] text-[#FAF8F5]">
               <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#0F233C] lg:min-h-[320px] lg:flex-1">
                 {uniqueImages.map((img) => {

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { COMPANY } from '../data/abracoreContent';
+import { PerimeterFillButton } from './PerimeterFillButton';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -8,13 +9,18 @@ const NAV_LINKS = [
   { label: 'Industries', href: '#industries' },
   { label: 'Approach', href: '#approach' },
   { label: 'Partnerships', href: '#partnerships' },
+  { label: 'Contact Us', href: '#contact' },
 ];
 
+const DESKTOP_NAV_ITEM_SIZE =
+  'h-10 w-[124px] px-3 text-sm font-semibold whitespace-nowrap';
+
 interface NavbarProps {
+  activeSection: string | null;
   onNavigate: (href: string) => void;
 }
 
-export function Navbar({ onNavigate }: NavbarProps) {
+export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -24,9 +30,12 @@ export function Navbar({ onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#E5E2DC] bg-[#FAF8F5]">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
-        {/* Brand Tile (on.energy left-anchored logo block proportion) */}
+    <header
+      data-intro-nav
+      className="fixed left-0 right-0 top-0 z-50 border-b border-[#E5E2DC] bg-[#FAF8F5]"
+    >
+      <div className="flex w-full items-center justify-between px-6 py-3 lg:px-10">
+        {/* Left-Edge Brand Mark */}
         <a
           href="#home"
           onClick={(e) => handleLinkClick(e, '#home')}
@@ -54,34 +63,28 @@ export function Navbar({ onNavigate }: NavbarProps) {
           </span>
         </a>
 
-        {/* Segmented Desktop Navigation Links (1:1 on.energy horizontal segmented nav bar) */}
+        {/* Right-Aligned Editorial Navigation Links with Scroll-Spy Border-Draw & Fill */}
         <nav
-          className="hidden flex-1 items-center gap-1.5 lg:flex"
+          className="ml-auto hidden items-center gap-2 lg:flex xl:gap-3.5"
           aria-label="Primary navigation"
         >
           {NAV_LINKS.map((item) => (
-            <a
+            <PerimeterFillButton
               key={item.href}
+              as="a"
               href={item.href}
-              onClick={(e) => handleLinkClick(e, item.href)}
-              className="flex h-10 flex-1 items-center justify-between rounded-sm border border-[#E5E2DC] bg-white px-4 text-[13px] font-medium text-[#181A1F] transition-colors hover:border-[#0F233C]/40 hover:bg-[#FAF8F5]"
+              active={activeSection === item.href}
+              ariaCurrent={activeSection === item.href ? 'location' : undefined}
+              onClick={(e) => handleLinkClick(e as React.MouseEvent<HTMLAnchorElement>, item.href)}
+              radius={4}
+              inactiveUnderline
+              className={`${DESKTOP_NAV_ITEM_SIZE} justify-center`}
+              inactiveClassName="text-[#181A1F] hover:text-[#0F233C]"
             >
-              <span>{item.label}</span>
-              <span className="h-1 w-1 rounded-full bg-[#0F233C]/30" aria-hidden="true" />
-            </a>
+              <span className="flex w-full items-center justify-center">{item.label}</span>
+            </PerimeterFillButton>
           ))}
         </nav>
-
-        {/* Primary Gold CTA */}
-        <div className="hidden shrink-0 lg:block">
-          <a
-            href="#contact"
-            onClick={(e) => handleLinkClick(e, '#contact')}
-            className="btn-gold-sheen inline-flex h-10 items-center justify-center rounded-sm px-5 text-[13px] font-semibold text-[#0F233C]"
-          >
-            Contact Us
-          </a>
-        </div>
 
         {/* Mobile Menu Trigger */}
         <button
@@ -97,25 +100,26 @@ export function Navbar({ onNavigate }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E5E2DC] bg-[#FAF8F5] px-4 py-4 lg:hidden">
-          <nav className="flex flex-col gap-1.5" aria-label="Mobile navigation">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleLinkClick(e, item.href)}
-                className="flex min-h-[44px] items-center rounded-sm border border-[#E5E2DC] bg-white px-3.5 text-sm font-medium text-[#181A1F] transition-colors hover:border-[#0F233C]/40"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={(e) => handleLinkClick(e, '#contact')}
-              className="btn-gold-sheen mt-2 flex min-h-[44px] items-center justify-center rounded-sm px-4 py-2.5 text-sm font-semibold text-[#0F233C]"
-            >
-              Contact Us
-            </a>
+        <div className="border-t border-[#E5E2DC] bg-[#FAF8F5] px-6 py-4 lg:hidden">
+          <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+            {NAV_LINKS.map((item) => {
+              const isActive = activeSection === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleLinkClick(e, item.href)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`flex min-h-[44px] items-center rounded-[4px] px-3.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#0F233C] text-[#FAF8F5]'
+                      : 'text-[#181A1F] hover:text-[#0F233C]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
         </div>
       )}

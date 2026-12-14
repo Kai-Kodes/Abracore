@@ -1,15 +1,20 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Globe2 } from 'lucide-react';
 import { PARTNERSHIPS_CONTENT } from '../data/abracoreContent';
+import { useSectionReveal } from '../hooks/useSectionReveal';
 import { GlobalCorridorMap } from './GlobalCorridorMap';
 
 export function PartnershipsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeCorridorId, setActiveCorridorId] = useState<string>(
     PARTNERSHIPS_CONTENT.corridors[0].id
   );
 
+  useSectionReveal(sectionRef);
+
   return (
     <section
+      ref={sectionRef}
       id="partnerships"
       className="bg-[#0F233C] py-20 text-[#FAF8F5] sm:py-28"
     >
@@ -17,15 +22,12 @@ export function PartnershipsSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Narrative & Interactive Strategic Corridor Cards */}
           <div className="lg:col-span-5">
-            <div className="mb-2 text-sm font-medium text-[#D1D9E6]">
-              {PARTNERSHIPS_CONTENT.kicker}
-            </div>
-            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#FAF8F5] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+            <h2 className="reveal-heading font-display text-3xl font-semibold tracking-[-0.025em] text-[#FAF8F5] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
               {PARTNERSHIPS_CONTENT.heading}
             </h2>
-            <div className="mt-4 h-[2px] w-14 bg-[#C89D3C]" />
+            <div className="reveal-rule mt-4 h-[2px] w-14 bg-[#C89D3C]" />
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-[#D1D9E6]">
+            <div className="reveal-item mt-6 space-y-4 text-base leading-relaxed text-[#D1D9E6]">
               {PARTNERSHIPS_CONTENT.paragraphs.map((para) => (
                 <p key={para}>{para}</p>
               ))}
@@ -40,7 +42,7 @@ export function PartnershipsSection() {
                     type="button"
                     onClick={() => setActiveCorridorId(corridor.id)}
                     onMouseEnter={() => setActiveCorridorId(corridor.id)}
-                    className={`rounded-sm border p-4 text-left transition-colors ${
+                    className={`reveal-item rounded-sm border p-4 text-left transition-colors ${
                       isSelected
                         ? 'border-[#C89D3C] bg-[#173152]'
                         : 'border-white/10 bg-[#173152]/60 hover:border-white/30'
@@ -60,7 +62,7 @@ export function PartnershipsSection() {
           </div>
 
           {/* Interactive Vector Dot-Matrix Global Technology Corridors Map */}
-          <div className="lg:col-span-7">
+          <div className="reveal-media lg:col-span-7">
             <GlobalCorridorMap
               corridors={PARTNERSHIPS_CONTENT.corridors}
               activeCorridorId={activeCorridorId}

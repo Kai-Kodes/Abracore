@@ -56,10 +56,12 @@ export const COMPANY = {
 
 export const HERO_CONTENT = {
   headline: 'Integrated Safety, Engineering & Industrial Solutions',
+  headlineLines: ['Integrated Safety,', 'Engineering &', 'Industrial Solutions'],
   description:
     'ABRACORE GLOBAL PRIVATE LIMITED is an emerging Indian industrial-solutions company supporting heavy industries through integrated Health, Safety & Environment (HSE), engineering, industrial technology, and project support.',
   subDescription:
     'We bridge the gap between industrial challenges and engineered solutions by combining technical expertise, technology partnerships, and a practical understanding of industrial operations to elevate safety, efficiency, and sustainable value.',
+  video: asset('videos/hero-refinery-loop.mp4'),
   image: asset('images/curated/hero-refinery.webp'),
   imageAlt: 'Illuminated petrochemical refinery tank yard and industrial complex at twilight',
   commitments: [
@@ -72,7 +74,6 @@ export const HERO_CONTENT = {
 };
 
 export const ABOUT_CONTENT = {
-  kicker: 'About Us',
   heading: 'About Abracore Global',
   leadStatement:
     "Established with a clear vision to become a trusted partner in industrial safety, engineering, and technology-driven solutions across India's industrial ecosystem.",
@@ -82,6 +83,7 @@ export const ABOUT_CONTENT = {
     'Sustainable industrial growth requires a strong safety culture, robust engineering practices, adoption of emerging technologies, and responsible execution.',
     'Through strategic collaborations with technology providers, engineering organisations, and industry specialists, we bring globally relevant solutions to Indian industries, creating long-term value through professionalism, transparency, and dependable service delivery.',
   ],
+  video: asset('videos/about-engineering-loop.mp4'),
   image: asset('images/curated/about-engineering.webp'),
   imageAlt: 'Stainless-steel petrochemical distillation column and flanged process piping',
 };
@@ -295,7 +297,6 @@ export const APPROACH_STEPS: ApproachStep[] = [
 ];
 
 export const PARTNERSHIPS_CONTENT = {
-  kicker: 'Global Technology Partnerships',
   heading: 'Connecting Global Technologies with Indian Industries',
   backdropImage: asset('images/curated/partnerships-logistics.webp'),
   backdropAlt: 'Illuminated maritime container terminal and gantry cranes at night',
