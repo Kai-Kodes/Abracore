@@ -5,6 +5,8 @@ interface GlobalCorridorMapProps {
   corridors: PartnershipCorridor[];
   activeCorridorId: string;
   onSelectCorridor: (id: string) => void;
+  backdropImage: string;
+  backdropAlt: string;
 }
 
 const INDIA_HUB = { x: 642, y: 214 };
@@ -43,6 +45,8 @@ export function GlobalCorridorMap({
   corridors,
   activeCorridorId,
   onSelectCorridor,
+  backdropImage,
+  backdropAlt,
 }: GlobalCorridorMapProps) {
   const dotMatrix = useMemo(() => {
     const pts: Array<{ x: number; y: number }> = [];
@@ -65,14 +69,25 @@ export function GlobalCorridorMap({
 
   return (
     <div className="overflow-hidden rounded-sm border border-white/10 bg-[#173152]">
-      <div className="p-4 sm:p-6">
+      <div className="relative overflow-hidden bg-[#0F233C] p-4 sm:p-6">
+        <img
+          src={backdropImage}
+          alt={backdropAlt}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-25"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(15, 35, 60, 0.82) 0%, rgba(15, 35, 60, 0.68) 50%, rgba(15, 35, 60, 0.88) 100%)',
+          }}
+        />
         <svg
           viewBox="0 0 960 430"
-          className="h-auto w-full select-none"
+          className="relative z-10 h-auto w-full select-none"
           role="img"
           aria-label="Global Technology Corridors vector map linking Europe, North America, East Asia, and the Middle East into India"
         >
-          <rect x="0" y="0" width="960" height="430" fill="#0F233C" rx="4" />
 
           {/* Latitude reference lines */}
           {[120, 215, 310].map((y) => (

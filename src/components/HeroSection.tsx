@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Check } from 'lucide-react';
 import { COMPANY, HERO_CONTENT } from '../data/abracoreContent';
+import { prefersReducedMotion } from '../utils/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,6 +16,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
   const bgImgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       if (!bgImgRef.current || !sectionRef.current) return;
       gsap.fromTo(

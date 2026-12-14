@@ -17,6 +17,9 @@ export interface IndustrySector {
   id: string;
   name: string;
   context: string;
+  focusArea: string;
+  previewImage: string;
+  previewAlt: string;
 }
 
 export interface ApproachStep {
@@ -57,8 +60,8 @@ export const HERO_CONTENT = {
     'ABRACORE GLOBAL PRIVATE LIMITED is an emerging Indian industrial-solutions company supporting heavy industries through integrated Health, Safety & Environment (HSE), engineering, industrial technology, and project support.',
   subDescription:
     'We bridge the gap between industrial challenges and engineered solutions by combining technical expertise, technology partnerships, and a practical understanding of industrial operations to elevate safety, efficiency, and sustainable value.',
-  image: asset('images/maksym-kaharlytskyi-u13zBF4r56A-unsplash.jpg'),
-  imageAlt: 'Industrial petrochemical and refinery columns illuminated at twilight',
+  image: asset('images/curated/hero-refinery.webp'),
+  imageAlt: 'Illuminated petrochemical refinery tank yard and industrial complex at twilight',
   commitments: [
     'Safety-driven solutions',
     'Engineering excellence',
@@ -79,16 +82,16 @@ export const ABOUT_CONTENT = {
     'Sustainable industrial growth requires a strong safety culture, robust engineering practices, adoption of emerging technologies, and responsible execution.',
     'Through strategic collaborations with technology providers, engineering organisations, and industry specialists, we bring globally relevant solutions to Indian industries, creating long-term value through professionalism, transparency, and dependable service delivery.',
   ],
-  image: asset('images/red-shuheart-Wb4vcBqyGT8-unsplash.jpg'),
-  imageAlt: 'Heavy industrial tank farm and petrochemical processing infrastructure at dusk',
+  image: asset('images/curated/about-engineering.webp'),
+  imageAlt: 'Stainless-steel petrochemical distillation column and flanged process piping',
 };
 
 export const PHILOSOPHY_BANNER = {
   headline: 'Safety. Innovation. Excellence.',
   subCopy:
     'Three fundamental principles guiding every audit, engineering coordination mandate, technology integration, and partner engagement.',
-  image: asset('images/philosophy-banner.jpg'),
-  imageAlt: 'Aerial panorama of an integrated petrochemical, power, and manufacturing complex at dusk',
+  image: asset('images/curated/banner-infrastructure.webp'),
+  imageAlt: 'Illuminated high-voltage transmission arch and substation infrastructure at night',
 };
 
 export const BUSINESS_VERTICALS: BusinessVertical[] = [
@@ -111,8 +114,8 @@ export const BUSINESS_VERTICALS: BusinessVertical[] = [
       'Risk assessment and hazard identification',
       'Compliance and safety performance evaluation',
     ],
-    image: asset('images/vertical-hse.jpg'),
-    imageAlt: 'Industrial safety engineer inspecting stainless-steel refinery safety valves',
+    image: asset('images/curated/vertical-hse.webp'),
+    imageAlt: 'Industrial fire-protection manifold piping, alarm pressure switch, and lockout tags',
   },
   {
     id: 'vertical-epc',
@@ -131,8 +134,8 @@ export const BUSINESS_VERTICALS: BusinessVertical[] = [
       'EPC partnerships and execution support',
       'Industrial project development',
     ],
-    image: asset('images/michael-pointner-7U4bTHtvTg8-unsplash.jpg'),
-    imageAlt: 'Heavy structural steel process towers and industrial EPC infrastructure',
+    image: asset('images/curated/vertical-epc.webp'),
+    imageAlt: 'Large-scale EPC structural rebar erection and industrial crane works under floodlights',
   },
   {
     id: 'vertical-digital',
@@ -152,8 +155,8 @@ export const BUSINESS_VERTICALS: BusinessVertical[] = [
       'Real-time risk monitoring technologies',
       'Advanced industrial safety solutions',
     ],
-    image: asset('images/vertical-digital.jpg'),
-    imageAlt: 'Optical and thermal industrial inspection drone surveying an elevated refinery tower',
+    image: asset('images/curated/vertical-tech.webp'),
+    imageAlt: 'Automated robotic precision plasma jet inspecting and treating an industrial turbine assembly',
   },
   {
     id: 'vertical-products',
@@ -172,8 +175,8 @@ export const BUSINESS_VERTICALS: BusinessVertical[] = [
       'Global technology partnerships',
       'Product sourcing and technical representation',
     ],
-    image: asset('images/vertical-products.jpg'),
-    imageAlt: 'Precision stainless-steel gas detection instrumentation and safety valve manifold skid',
+    image: asset('images/curated/vertical-products.webp'),
+    imageAlt: 'Precision stainless-steel industrial pressure gauge calibrated in bar on dark casing',
   },
 ];
 
@@ -185,46 +188,73 @@ export const INDUSTRIES: IndustrySector[] = [
     id: 'oil-gas',
     name: 'Oil & Gas',
     context: 'Upstream, midstream & terminal integrity',
+    focusArea: 'OISD-STD & Offshore Asset Integrity',
+    previewImage: asset('images/curated/sector-extras/offshore-platform.webp'),
+    previewAlt: 'Offshore jack-up platform and marine crane vessel operating at twilight',
   },
   {
     id: 'refineries',
     name: 'Petroleum Refineries',
     context: 'Turnaround safety, PSM & hazard containment',
+    focusArea: 'HAZOP, SIL & Fire Protection Engineering',
+    previewImage: asset('images/curated/hero-refinery.webp'),
+    previewAlt: 'Illuminated petroleum refinery tank farm and loading corridors at dusk',
   },
   {
     id: 'petrochemicals',
     name: 'Petrochemicals',
     context: 'High-pressure process monitoring & gas detection',
+    focusArea: 'Continuous Toxic & Flammable Gas Detection',
+    previewImage: asset('images/curated/sector-extras/chemical-plant.webp'),
+    previewAlt: 'Night view of an illuminated petrochemical fractionation and reactor complex',
   },
   {
     id: 'fertilisers',
     name: 'Fertilisers and Chemicals',
     context: 'Hazardous material handling & emergency readiness',
+    focusArea: 'MSIHC Compliance & Containment Audits',
+    previewImage: asset('images/curated/sector-extras/chemical-plant.webp'),
+    previewAlt: 'Industrial chemical processing towers and storage tanks operating at night',
   },
   {
     id: 'power',
     name: 'Power Generation',
     context: 'Thermal, captive & utility grid infrastructure',
+    focusArea: 'NFPA 850 Fire Protection & Grid Instrumentation',
+    previewImage: asset('images/curated/sector-extras/gas-pipeline.webp'),
+    previewAlt: 'High-pressure mainline fuel gas flange assembly supplying power generation units',
   },
   {
     id: 'steel',
     name: 'Steel and Metals',
     context: 'High-temperature plant safety & heavy EPC support',
+    focusArea: 'Molten Metal Hazard Control & PPE Governance',
+    previewImage: asset('images/curated/sector-extras/steel-manufacturing.webp'),
+    previewAlt: 'Foundry specialist behind guardrails overseeing molten steel pour with amber sparks',
   },
   {
     id: 'manufacturing',
     name: 'Industrial Manufacturing',
     context: 'Plant compliance, automation & HSE systems',
+    focusArea: 'ISO 45001 SMS & Machine Safety Automation',
+    previewImage: asset('images/curated/sector-extras/steel-manufacturing.webp'),
+    previewAlt: 'Heavy metal manufacturing operations and furnace heat shielding',
   },
   {
     id: 'infrastructure',
     name: 'Infrastructure and EPC',
     context: 'Project coordination, engineering & site safety',
+    focusArea: 'Multidisciplinary EPC Site Safety Controls',
+    previewImage: asset('images/curated/sector-extras/gas-pipeline.webp'),
+    previewAlt: 'Engineered mainline pipeline valve skid and structural piping corridor',
   },
   {
     id: 'psu',
     name: 'Government and Public Sector Undertakings',
     context: 'Compliant procurement, governance & national assets',
+    focusArea: 'Statutory Audits & OEM Technical Representation',
+    previewImage: asset('images/curated/sector-extras/offshore-platform.webp'),
+    previewAlt: 'Strategic offshore energy infrastructure under clear twilight monitoring',
   },
 ];
 
@@ -267,6 +297,8 @@ export const APPROACH_STEPS: ApproachStep[] = [
 export const PARTNERSHIPS_CONTENT = {
   kicker: 'Global Technology Partnerships',
   heading: 'Connecting Global Technologies with Indian Industries',
+  backdropImage: asset('images/curated/partnerships-logistics.webp'),
+  backdropAlt: 'Illuminated maritime container terminal and gantry cranes at night',
   paragraphs: [
     'The future of industrial development will be shaped by innovation, digitalisation, and advanced technologies.',
     'ABRACORE GLOBAL establishes strategic associations with international technology companies, specialised solution providers, and engineering organisations to facilitate the introduction and deployment of globally relevant technologies in the Indian industrial sector.',

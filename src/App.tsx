@@ -80,10 +80,10 @@ export function App() {
       <main>
         <HeroSection onNavigate={handleNavigate} />
         <AboutSection />
-        <PhilosophyBanner />
         <VerticalsSection onNavigate={handleNavigate} />
         <FacilityBlueprint onSelectZoneForInquiry={handlePrefillInquiry} />
         <IndustriesSection />
+        <PhilosophyBanner />
         <ApproachSection />
         <PartnershipsSection />
         <WhyAndVisionSection />

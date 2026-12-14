@@ -65,6 +65,8 @@ export function PartnershipsSection() {
               corridors={PARTNERSHIPS_CONTENT.corridors}
               activeCorridorId={activeCorridorId}
               onSelectCorridor={setActiveCorridorId}
+              backdropImage={PARTNERSHIPS_CONTENT.backdropImage}
+              backdropAlt={PARTNERSHIPS_CONTENT.backdropAlt}
             />
           </div>
         </div>

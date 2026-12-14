@@ -14,8 +14,8 @@ Designed for procurement leaders, plant engineers, EPC contractors, and PSU stak
 - **`src/components/VerticalsSection.tsx`**: Asymmetric desktop sticky split-screen showcase for the four business verticals (HSE & Safety Consulting, Engineering & EPC Solutions, Safety Technology & Digitalisation, and Industrial Products & Technology Representation). Features tabular numeric indexing (`01` through `04`), a ScrollTrigger-driven brushed gold vertical progress rail, `clip-path: inset(...)` visual wipes, and stacked responsive cards on mobile via `src/hooks/useMediaQuery.ts`.
 - **`src/components/FacilityBlueprint.tsx`**: Custom orthographic SVG industrial process plant schematic rendered in `1.5px` Navy (`#0F233C`) and Gold (`#C89D3C`) vector lines with animated circuit signal pulses and four interactive zones (Process & Containment Perimeter, Structural & Piping Infrastructure, Aerial & Control Telemetry Network, and Gas & Fire Detection Manifold) that update an adjacent specification panel and pre-fill the inquiry form.
 - **`src/components/SolutionConfigurator.tsx`**: Three-step interactive engagement configurator (Sector selection across 9 industrial domains, Operational Priority multi-select, and Facility Scale) that synthesizes a Recommended Engagement Blueprint with matched Abracore verticals and applicable standards (OISD, DGFASLI, PESO, ISO 45001, Process Safety Management), wiring directly into `#contact`.
-- **`src/components/GlobalCorridorMap.tsx` & `src/components/PartnershipsSection.tsx`**: Lightweight SVG dot-matrix world map on `#0F233C` Navy with interactive technology corridor hubs (Europe / DACH, North America, East Asia, Middle East), quadratic Bezier flow arcs terminating in India, and synced transfer-focus cards.
-- **`src/components/IndustryIcons.tsx` & `src/components/IndustriesSection.tsx`**: Bespoke `1.5px`-stroke architectural SVG icons tailored to each of the 9 target industrial sectors with CSS stroke-draw hover feedback.
+- **`src/components/GlobalCorridorMap.tsx` & `src/components/PartnershipsSection.tsx`**: Lightweight SVG dot-matrix world map layered over a dark `#0F233C` maritime logistics backdrop (`partnerships-logistics.webp`), with interactive technology corridor hubs (Europe / DACH, North America, East Asia, Middle East), quadratic Bezier flow arcs terminating in India, and synced transfer-focus cards.
+- **`src/components/IndustryIcons.tsx` & `src/components/IndustriesSection.tsx`**: Bespoke `1.5px`-stroke architectural SVG icons tailored to each of the 9 target industrial sectors with CSS stroke-draw hover feedback, paired with an interactive visual preview panel cross-fading across curated sector photography.
 - **`src/components/ContactAndFooter.tsx`**: Validated enterprise inquiry form accepting pre-filled scope payloads (`InquiryPrefill`) from both the Facility Blueprint and the Solution Configurator, paired with corporate contact details and legal documentation modals.
 - **`src/data/abracoreContent.ts`**: Single structured source of truth for corporate copy, vertical deliverables, industry metadata, methodology steps, corridor coordinates, and asset path resolution (`import.meta.env.BASE_URL`).
 
@@ -51,3 +51,21 @@ GITHUB_ACTIONS=true npm run build
 # Preview production build locally
 npm run preview
 ```
+
+## Curated Visual Assets (`public/images/curated/`)
+
+All raster imagery is optimized to progressive `.webp` (`<= 1920px` wide, `82` quality) and resolved via `import.meta.env.BASE_URL` for GitHub Pages compatibility (`public/images/curated/MANIFEST.md`):
+
+- `hero-refinery.webp` (Hero Backdrop & Refineries Preview): *Godorf Station at Dusk* by Martin Falbisoner (Wikimedia Commons, CC BY-SA 4.0)
+- `about-engineering.webp` (About Us): *Cologne Petrochemical Distillation Tower* by CEphoto, Uwe Aranas (Wikimedia Commons, CC BY-SA 3.0)
+- `vertical-hse.webp` (Business Vertical A: HSE & Safety Consulting): Fire-protection manifold & safety lockout systems by PEO ACWA (Wikimedia Commons, CC BY 2.0)
+- `vertical-epc.webp` (Business Vertical B: Engineering & EPC Solutions): Night structural EPC erection works by PEO ACWA (Wikimedia Commons / Openverse, CC BY 2.0)
+- `vertical-tech.webp` (Business Vertical C: Safety Technology & Digitalisation): Automated robotic plasma cell by Afiklmem (Wikimedia Commons, CC0)
+- `vertical-products.webp` (Business Vertical D: Industrial Products & Technology Representation): Macro pressure gauge inspection by Mike Peel (Wikimedia Commons, CC BY-SA 4.0)
+- `banner-infrastructure.webp` (Mid-Page Statement Band): *Vantaa Länsisalmi Substation Portal at Night* by Ragnar Ljusström (Wikimedia Commons / Openverse, CC BY-SA 4.0)
+- `partnerships-logistics.webp` (Global Partnerships Backdrop): *Colombo Express Terminal Cranes at Night* by Martin Damboldt (Wikimedia Commons / Openverse, CC0 1.0)
+- `sector-extras/offshore-platform.webp` (Oil & Gas / Offshore Preview): *Seajacks Zaratan Jack-Up Rig* by 掬茶 (Wikimedia Commons, CC BY-SA 4.0)
+- `sector-extras/chemical-plant.webp` (Petrochemicals & Fertilisers Preview): *Kashima-Oil Complex Night View* by MaedaAkihiko (Wikimedia Commons / Openverse, CC BY-SA 4.0)
+- `sector-extras/steel-manufacturing.webp` (Steel & Manufacturing Preview): Molten steel foundry operations by U.S. Navy / Dean Dunwody (Wikimedia Commons, Public Domain)
+- `sector-extras/gas-pipeline.webp` (Power & EPC Pipeline Preview): *Mainline Valve Assembly* by Glen Dillon (Wikimedia Commons, CC BY 3.0)
+

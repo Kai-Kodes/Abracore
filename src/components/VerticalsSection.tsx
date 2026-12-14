@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight } from 'lucide-react';
 import { BUSINESS_VERTICALS } from '../data/abracoreContent';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { prefersReducedMotion } from '../utils/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,7 +21,7 @@ export function VerticalsSection({ onNavigate }: VerticalsSectionProps) {
   const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   useEffect(() => {
-    if (!isDesktop) return;
+    if (!isDesktop || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
       if (!trackRef.current) return;
