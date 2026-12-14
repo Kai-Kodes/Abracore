@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-primary: #0F233C;
+  --color-navy-elevated: #173152;
+  --color-gold-primary: #C89D3C;
+  --color-gold-hover: #B0862B;
+  --color-offwhite: #FAF8F5;
+  --color-offblack: #181A1F;
+  --color-charcoal: #3A3F4B;
+  --color-slate-navy: #D1D9E6;
+  --color-stone: #E5E2DC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF8F5;
+    color: #181A1F;
+    scroll-behavior: auto;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C89D3C;
+    outline-offset: 3px;
+  }
+}
+
+.btn-gold-sheen {
+  position: relative;
+  overflow: hidden;
+  background-color: #C89D3C;
+  transition: background-color 0.3s ease;
+}
+
+.btn-gold-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -120%;
+  width: 55%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 250, 235, 0.45),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-sheen:hover {
+  background-color: #B58B2E;
+}
+
+.btn-gold-sheen:hover::after {
+  left: 220%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
